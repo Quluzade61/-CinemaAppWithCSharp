@@ -1,6 +1,8 @@
 ﻿namespace CinemaApp.BLL.Enums
 {
-    public class StorageType
+    public enum StorageType
     {
+        InMemory,
+        File
     }
 }

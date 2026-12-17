@@ -11,9 +11,4 @@
     <ProjectReference Include="..\CinemaApp.BLL\CinemaApp.BLL.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Menus\" />
-    <Folder Include="Helpers\" />
-  </ItemGroup>
-
 </Project>

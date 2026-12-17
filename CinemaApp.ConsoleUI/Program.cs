@@ -1,1 +1,39 @@
-﻿Console.WriteLine("Hello, World!");
+﻿using CinemaApp.BLL.Enums;
+using CinemaApp.BLL.Services;
+using CinemaApp.ConsoleUI.Menus;
+using CinemaApp.ConsoleUI.Helpers;
+
+StorageType storageType = StorageType.InMemory;
+
+var movieService = new MovieService(storageType);
+var movieMenu = new MovieMenu(movieService);
+
+while (true)
+{
+    Console.WriteLine("\n=========== CINEMA TICKET OFFICE ===========\n");
+    Console.WriteLine("\n1. Movies");
+    Console.WriteLine("\n2. ShowTimes");
+    Console.WriteLine("\n3. Ticket Office");
+    Console.WriteLine("\n4. Reports");
+    Console.WriteLine("\n0. Exit\n");
+
+    int choice = ConsoleHelper.ReadInt("Selection: ");
+
+    switch (choice)
+    {
+        case 1:
+            movieMenu.Show();
+            break;
+        case 2:
+        case 3:
+        case 4:
+            Console.WriteLine("This Section Will Be Added In The Next Steps.");
+            break;
+        case 0:
+            Console.WriteLine("Exiting...");
+            return;
+        default:
+            ConsoleHelper.PrintError("Invalid Selection.");
+            break;
+    }
+}

@@ -1,4 +1,5 @@
 ﻿using CinemaApp.BLL.Enums;
+using CinemaApp.DAL.Repositories.InMemory;
 using CinemaApp.DAL.Repositories.Interfaces;
 
 namespace CinemaApp.BLL.Factories
@@ -9,8 +10,8 @@ namespace CinemaApp.BLL.Factories
         {
             return storageType switch
             {
-                StorageType.InMemory => new InMemoryRepository(),
-                StorageType.File => new NotImplementedException(""),
+                StorageType.InMemory => new InMemoryMovieRepository(),
+                StorageType.File => throw new NotImplementedException(""),
                 _ => throw new ArgumentOutOfRangeException(nameof(storageType))
             };
         }
