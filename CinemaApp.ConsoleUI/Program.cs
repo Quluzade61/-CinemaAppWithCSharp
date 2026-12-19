@@ -11,6 +11,8 @@ var sessionService = new SessionService(storageType);
 var sessionMenu = new SessionMenu(sessionService, movieService);
 var ticketService = new TicketService(storageType);
 var ticketMenu = new TicketMenu(sessionService, ticketService);
+var reportService = new ReportService(storageType);
+var reportMenu = new ReportMenu(sessionService, reportService);
 
 while (true)
 {
@@ -35,7 +37,7 @@ while (true)
             ticketMenu.Show();
             break;
         case 4:
-            Console.WriteLine("This Section Will Be Added In The Next Steps.");
+            reportMenu.Show();
             break;
         case 0:
             Console.WriteLine("Exiting...");

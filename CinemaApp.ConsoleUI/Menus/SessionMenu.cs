@@ -40,6 +40,10 @@ namespace CinemaApp.ConsoleUI.Menus
                     case 4:
                         DeleteSession();
                         break;
+                    case 5:
+                        Console.WriteLine("\n----- TODAY'S SESSIONS -----");
+                        PrintSessionsTable(_sessionService.GetTodaySessions());
+                        break;
                     case 0:
                         return;
                     default:

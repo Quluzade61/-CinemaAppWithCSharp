@@ -55,6 +55,11 @@ namespace CinemaApp.BLL.Services
             return ToDto(session, movie, soldCount);
         }
 
+        public List<SessionDto> GetTodaySessions()
+        {
+            return GetAll().Where(s => s.StartTime.Date == DateTime.Today).ToList();
+        }
+
         public SessionDto Add(SessionDto sessionDto)
         {
             var movie = ValidateSession(sessionDto);
