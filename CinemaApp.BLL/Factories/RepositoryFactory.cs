@@ -15,5 +15,15 @@ namespace CinemaApp.BLL.Factories
                 _ => throw new ArgumentOutOfRangeException(nameof(storageType))
             };
         }
+
+        public static ISessionRepository CreateSessionRepository(StorageType storageType)
+        {
+            return storageType switch
+            {
+                StorageType.InMemory => new InMemorySessionRepository(),
+                StorageType.File => throw new NotImplementedException(""),
+                _ => throw new ArgumentOutOfRangeException(nameof(storageType))
+            };
+        }
     }
 }

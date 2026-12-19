@@ -9,12 +9,15 @@ namespace CinemaApp.BLL.Services
 {
     public class MovieService
     {
-        private readonly IMovieRepository _movieRepository;
         private static readonly int[] _allowedAgeLimits = [0, 6, 12, 16, 18];
+
+        private readonly IMovieRepository _movieRepository;
+        private readonly ISessionRepository _sessionRepository;
 
         public MovieService(StorageType storageType)
         {
             _movieRepository = RepositoryFactory.CreateMovieRepository(storageType);
+            _sessionRepository = RepositoryFactory.CreateSessionRepository(storageType);
         }
 
         public List<MovieDto> GetAll()
@@ -87,6 +90,13 @@ namespace CinemaApp.BLL.Services
                 throw new BusinessException($"Movie With ID {id} Was Not Found.");
             }
 
+            int sessionCount = _sessionRepository.GetAll().Count(s => s.MovieId == id);
+
+            if (sessionCount > 0)
+            {
+                throw new BusinessException($"This Movie Has {sessionCount} Session(s), Delete Them First.");
+            }
+
             _movieRepository.Delete(id);
         }
 
@@ -121,7 +131,7 @@ namespace CinemaApp.BLL.Services
 
             if (string.IsNullOrWhiteSpace(movieDto.Genre))
             {
-                throw new BusinessException("Genre Cannot Be Empty.");
+                throw new BusinessException("Genre Cannot be Empty.");
             }
 
             if (movieDto.Genre.Any(char.IsDigit))

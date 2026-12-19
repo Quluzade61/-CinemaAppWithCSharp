@@ -44,7 +44,7 @@ namespace CinemaApp.ConsoleUI.Menus
                     case 0:
                         return;
                     default:
-                        ConsoleHelper.PrintError("Invalid selection.");
+                        ConsoleHelper.PrintError("Invalid Selection.");
                         break;
                 }
             }

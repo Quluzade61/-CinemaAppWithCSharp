@@ -5,7 +5,9 @@ using CinemaApp.ConsoleUI.Helpers;
 
 StorageType storageType = StorageType.InMemory;
 
+var sessionService = new SessionService(storageType);
 var movieService = new MovieService(storageType);
+var sessionMenu = new SessionMenu(sessionService, movieService);
 var movieMenu = new MovieMenu(movieService);
 
 while (true)
@@ -25,6 +27,8 @@ while (true)
             movieMenu.Show();
             break;
         case 2:
+            sessionMenu.Show();
+            break;
         case 3:
         case 4:
             Console.WriteLine("This Section Will Be Added In The Next Steps.");

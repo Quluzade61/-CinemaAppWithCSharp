@@ -1,4 +1,4 @@
-﻿using static System.Runtime.InteropServices.JavaScript.JSType;
+﻿using System.Globalization;
 
 namespace CinemaApp.ConsoleUI.Helpers
 {
@@ -27,6 +27,13 @@ namespace CinemaApp.ConsoleUI.Helpers
             return Console.ReadLine().Trim() ?? string.Empty;
         }
 
+        public static void PrintSuccess(string message)
+        {
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine(message);
+            Console.ResetColor();
+        }
+
         public static void PrintError(string message)
         {
             Console.ForegroundColor = ConsoleColor.Red;
@@ -34,11 +41,36 @@ namespace CinemaApp.ConsoleUI.Helpers
             Console.ResetColor();
         }
 
-        public static void PrintSuccess(string message)
+        public static decimal ReadDecimal(string prompt)
         {
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine(message);
-            Console.ResetColor();
+            while (true)
+            {
+                Console.Write(prompt);
+                string input = Console.ReadLine().Trim().Replace(',', '.');
+
+                if (decimal.TryParse(input, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal result))
+                {
+                    return result;
+                }
+
+                PrintError("Enter A Valid Price (e.g 9.50).");
+            }
+        }
+
+        public static DateTime ReadDateTime(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string input = Console.ReadLine().Trim();
+
+                if (DateTime.TryParseExact(input, "dd.MM.yyyy HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime result))
+                {
+                    return result;
+                }
+
+                PrintError("Invalid Date Format. Use dd.MM.yyyy HH:mm (e.g 20.12.2026 18.30).");
+            }
         }
     }
 }

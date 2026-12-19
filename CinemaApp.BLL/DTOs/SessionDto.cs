@@ -1,0 +1,15 @@
+﻿namespace CinemaApp.BLL.DTOs
+{
+    public class SessionDto
+    {
+        public int Id { get; set; }
+        public int MovieId { get; set; }
+        public int Hall { get; set; }
+        public decimal Price { get; set; }
+        public DateTime StartTime { get; set; }
+
+        public string MovieTitle { get; set; }
+        public int SoldCount { get; set; }
+        public DateTime EndTime { get; set; }
+    }
+}
