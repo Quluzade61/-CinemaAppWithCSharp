@@ -3,13 +3,13 @@ using CinemaApp.BLL.Services;
 using CinemaApp.ConsoleUI.Menus;
 using CinemaApp.ConsoleUI.Helpers;
 
-StorageType storageType = StorageType.InMemory;
+StorageType storageType = StorageType.File;
 
-var sessionService = new SessionService(storageType);
 var movieService = new MovieService(storageType);
-var ticketService = new TicketService(storageType);
-var sessionMenu = new SessionMenu(sessionService, movieService);
 var movieMenu = new MovieMenu(movieService);
+var sessionService = new SessionService(storageType);
+var sessionMenu = new SessionMenu(sessionService, movieService);
+var ticketService = new TicketService(storageType);
 var ticketMenu = new TicketMenu(sessionService, ticketService);
 
 while (true)

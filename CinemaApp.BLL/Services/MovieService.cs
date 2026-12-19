@@ -11,13 +11,13 @@ namespace CinemaApp.BLL.Services
     {
         private static readonly int[] _allowedAgeLimits = [0, 6, 12, 16, 18];
 
-        private readonly ISessionRepository _sessionRepository;
         private readonly IMovieRepository _movieRepository;
+        private readonly ISessionRepository _sessionRepository;
 
         public MovieService(StorageType storageType)
         {
-            _sessionRepository = RepositoryFactory.CreateSessionRepository(storageType);
             _movieRepository = RepositoryFactory.CreateMovieRepository(storageType);
+            _sessionRepository = RepositoryFactory.CreateSessionRepository(storageType);
         }
 
         public List<MovieDto> GetAll()

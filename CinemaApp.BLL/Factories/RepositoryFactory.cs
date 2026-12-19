@@ -1,4 +1,5 @@
 ﻿using CinemaApp.BLL.Enums;
+using CinemaApp.DAL.Repositories.InFile;
 using CinemaApp.DAL.Repositories.InMemory;
 using CinemaApp.DAL.Repositories.Interfaces;
 
@@ -11,7 +12,7 @@ namespace CinemaApp.BLL.Factories
             return storageType switch
             {
                 StorageType.InMemory => new InMemoryMovieRepository(),
-                StorageType.File => throw new NotImplementedException(""),
+                StorageType.File => new FileMovieRepository(),
                 _ => throw new ArgumentOutOfRangeException(nameof(storageType))
             };
         }
@@ -21,7 +22,7 @@ namespace CinemaApp.BLL.Factories
             return storageType switch
             {
                 StorageType.InMemory => new InMemorySessionRepository(),
-                StorageType.File => throw new NotImplementedException(""),
+                StorageType.File => new FileSessionRepository(),
                 _ => throw new ArgumentOutOfRangeException(nameof(storageType))
             };
         }
@@ -31,7 +32,7 @@ namespace CinemaApp.BLL.Factories
             return storageType switch
             {
                 StorageType.InMemory => new InMemoryTicketRepository(),
-                StorageType.File => throw new NotImplementedException(""),
+                StorageType.File => new FileTicketRepository(),
                 _ => throw new ArgumentOutOfRangeException(nameof(storageType))
             };
         }

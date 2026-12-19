@@ -11,14 +11,14 @@ namespace CinemaApp.BLL.Services
     {
         private const int CleaningMinutes = 15;
 
-        private readonly ISessionRepository _sessionRepository;
         private readonly IMovieRepository _movieRepository;
+        private readonly ISessionRepository _sessionRepository;
         private readonly ITicketRepository _ticketRepository;
 
         public SessionService(StorageType storageType)
         {
-            _sessionRepository = RepositoryFactory.CreateSessionRepository(storageType);
             _movieRepository = RepositoryFactory.CreateMovieRepository(storageType);
+            _sessionRepository = RepositoryFactory.CreateSessionRepository(storageType);
             _ticketRepository = RepositoryFactory.CreateTicketRepository(storageType);
         }
 

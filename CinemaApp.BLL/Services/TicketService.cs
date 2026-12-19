@@ -13,14 +13,14 @@ namespace CinemaApp.BLL.Services
         private const int MaxSeatsPerRow = 8;
         private const int ReturnDeadlineMinutes = 60;
 
-        private readonly ISessionRepository _sessionRepository;
         private readonly IMovieRepository _movieRepository;
+        private readonly ISessionRepository _sessionRepository;
         private readonly ITicketRepository _ticketRepository;
 
         public TicketService(StorageType storageType)
         {
-            _sessionRepository = RepositoryFactory.CreateSessionRepository(storageType);
             _movieRepository = RepositoryFactory.CreateMovieRepository(storageType);
+            _sessionRepository = RepositoryFactory.CreateSessionRepository(storageType);
             _ticketRepository = RepositoryFactory.CreateTicketRepository(storageType);
         }
 

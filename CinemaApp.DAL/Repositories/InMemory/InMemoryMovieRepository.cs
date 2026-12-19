@@ -42,8 +42,8 @@ namespace CinemaApp.DAL.Repositories.InMemory
 
             existMovie.Title = movie.Title;
             existMovie.Genre = movie.Genre;
-            existMovie.AgeLimit = movie.AgeLimit;
             existMovie.DurationMinutes = movie.DurationMinutes;
+            existMovie.AgeLimit = movie.AgeLimit;
 
         }
 

@@ -7,13 +7,13 @@ namespace CinemaApp.ConsoleUI.Menus
 {
     public class SessionMenu
     {
-        private readonly SessionService _sessionService;
         private readonly MovieService _movieService;
+        private readonly SessionService _sessionService;
 
         public SessionMenu(SessionService sessionService, MovieService movieService)
         {
-            _sessionService = sessionService;
             _movieService = movieService;
+            _sessionService = sessionService;
         }
 
         public void Show()
