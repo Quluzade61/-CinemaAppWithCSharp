@@ -25,5 +25,15 @@ namespace CinemaApp.BLL.Factories
                 _ => throw new ArgumentOutOfRangeException(nameof(storageType))
             };
         }
+
+        public static ITicketRepository CreateTicketRepository(StorageType storageType)
+        {
+            return storageType switch
+            {
+                StorageType.InMemory => new InMemoryTicketRepository(),
+                StorageType.File => throw new NotImplementedException(""),
+                _ => throw new ArgumentOutOfRangeException(nameof(storageType))
+            };
+        }
     }
 }

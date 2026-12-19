@@ -13,23 +13,28 @@ namespace CinemaApp.BLL.Services
 
         private readonly ISessionRepository _sessionRepository;
         private readonly IMovieRepository _movieRepository;
+        private readonly ITicketRepository _ticketRepository;
 
         public SessionService(StorageType storageType)
         {
             _sessionRepository = RepositoryFactory.CreateSessionRepository(storageType);
             _movieRepository = RepositoryFactory.CreateMovieRepository(storageType);
+            _ticketRepository = RepositoryFactory.CreateTicketRepository(storageType);
         }
 
         public List<SessionDto> GetAll()
         {
             var movies = _movieRepository.GetAll();
 
+            var tickets = _ticketRepository.GetAll();
+
             return _sessionRepository.GetAll()
                 .OrderBy(s => s.StartTime)
                 .Select(s =>
             {
                 var movie = movies.FirstOrDefault(m => m.Id == s.MovieId);
-                return ToDto(s, movie);
+                int soldCount = tickets.Count(t => t.SessionId == s.Id);
+                return ToDto(s, movie, soldCount);
             })
             .ToList();
         }
@@ -43,8 +48,11 @@ namespace CinemaApp.BLL.Services
                 return null;
             }
 
+            var tickets = _ticketRepository.GetAll();
+
             var movie = _movieRepository.GetById(session.MovieId);
-            return ToDto(session, movie);
+            var soldCount = tickets.Count(t => t.SessionId == session.Id);
+            return ToDto(session, movie, soldCount);
         }
 
         public SessionDto Add(SessionDto sessionDto)
@@ -60,7 +68,7 @@ namespace CinemaApp.BLL.Services
             };
 
             var added = _sessionRepository.Add(session);
-            return ToDto(added, movie);
+            return ToDto(added, movie, 0);
         }
 
         public void Update(SessionDto sessionDto)
@@ -70,6 +78,13 @@ namespace CinemaApp.BLL.Services
             if (existSession == null)
             {
                 throw new BusinessException($"Session #{sessionDto.Id} Not Found.");
+            }
+
+            int soldCount = _ticketRepository.GetAll().Count(t => t.SessionId == sessionDto.Id);
+
+            if (soldCount > 0 && (sessionDto.MovieId != existSession.MovieId || sessionDto.Hall != existSession.Hall))
+            {
+                throw new BusinessException($"This Session Has {soldCount} Sold Ticket(s); Movie or Hall Cannot be Changed.");
             }
 
             ValidateSession(sessionDto, excludeId: sessionDto.Id);
@@ -93,6 +108,13 @@ namespace CinemaApp.BLL.Services
             if (existSession == null)
             {
                 throw new BusinessException($"Session #{id} Not Found.");
+            }
+
+            int soldCount = _ticketRepository.GetAll().Count(t => t.SessionId == id);
+
+            if (soldCount > 0)
+            {
+                throw new BusinessException($"This Session Has {soldCount} Sold Ticket(s) And Cannot be Deleted.");
             }
 
             _sessionRepository.Delete(id);
@@ -147,9 +169,10 @@ namespace CinemaApp.BLL.Services
             return movie;
         }
 
-        private static SessionDto ToDto(Session session, Movie? movie)
+        private static SessionDto ToDto(Session session, Movie? movie, int soldCount)
         {
             int durationMinutes = movie?.DurationMinutes ?? 0;
+            int movieAgeLimit = movie?.AgeLimit ?? 0;
 
             return new SessionDto
             {
@@ -160,7 +183,8 @@ namespace CinemaApp.BLL.Services
                 StartTime = session.StartTime,
 
                 MovieTitle = movie?.Title ?? "Unknown",
-                SoldCount = 0,
+                MovieAgeLimit = movieAgeLimit,
+                SoldCount = soldCount,
                 EndTime = session.StartTime.AddMinutes(durationMinutes + CleaningMinutes)
             };
         }

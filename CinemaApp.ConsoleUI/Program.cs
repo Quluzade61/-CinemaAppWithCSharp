@@ -7,8 +7,10 @@ StorageType storageType = StorageType.InMemory;
 
 var sessionService = new SessionService(storageType);
 var movieService = new MovieService(storageType);
+var ticketService = new TicketService(storageType);
 var sessionMenu = new SessionMenu(sessionService, movieService);
 var movieMenu = new MovieMenu(movieService);
+var ticketMenu = new TicketMenu(sessionService, ticketService);
 
 while (true)
 {
@@ -30,6 +32,8 @@ while (true)
             sessionMenu.Show();
             break;
         case 3:
+            ticketMenu.Show();
+            break;
         case 4:
             Console.WriteLine("This Section Will Be Added In The Next Steps.");
             break;
