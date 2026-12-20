@@ -1,8 +1,8 @@
 ﻿using System.Text;
+using Spectre.Console;
 using CinemaApp.BLL.Enums;
 using CinemaApp.BLL.Services;
 using CinemaApp.ConsoleUI.Menus;
-using CinemaApp.ConsoleUI.Helpers;
 
 Console.OutputEncoding = Encoding.UTF8;
 Console.InputEncoding = Encoding.UTF8;
@@ -18,36 +18,38 @@ var ticketMenu = new TicketMenu(sessionService, ticketService);
 var reportService = new ReportService(storageType);
 var reportMenu = new ReportMenu(sessionService, reportService);
 
+AnsiConsole.Write(new FigletText("CinemaApp").LeftJustified().Color(Color.Gold1));
+AnsiConsole.MarkupLine($"[grey]Storage Mode:[/] [bold cyan]{storageType}[/]\n");
+
 while (true)
 {
-    Console.WriteLine("\n=========== CINEMA TICKET OFFICE ===========\n");
-    Console.WriteLine("\n1. Movies");
-    Console.WriteLine("\n2. ShowTimes");
-    Console.WriteLine("\n3. Ticket Office");
-    Console.WriteLine("\n4. Reports");
-    Console.WriteLine("\n0. Exit\n");
-
-    int choice = ConsoleHelper.ReadInt("Selection: ");
+    var choice = AnsiConsole.Prompt(
+        new SelectionPrompt<string>()
+            .Title("[bold yellow]=========== MAIN MENU ===========[/]")
+            .HighlightStyle(new Style(Color.Black, Color.Gold1))
+            .AddChoices(
+                "1. Movies",
+                "2. Showtimes",
+                "3. Ticket Office",
+                "4. Reports",
+                "0. Exit"));
 
     switch (choice)
     {
-        case 1:
+        case "1. Movies":
             movieMenu.Show();
             break;
-        case 2:
+        case "2. Showtimes":
             sessionMenu.Show();
             break;
-        case 3:
+        case "3. Ticket Office":
             ticketMenu.Show();
             break;
-        case 4:
+        case "4. Reports":
             reportMenu.Show();
             break;
-        case 0:
-            Console.WriteLine("Exiting...");
+        case "0. Exit":
+            AnsiConsole.MarkupLine("[grey]Exiting...[/]");
             return;
-        default:
-            ConsoleHelper.PrintError("Invalid Selection.");
-            break;
     }
 }

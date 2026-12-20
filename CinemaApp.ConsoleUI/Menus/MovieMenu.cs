@@ -1,4 +1,5 @@
-﻿using CinemaApp.BLL.DTOs;
+﻿using Spectre.Console;
+using CinemaApp.BLL.DTOs;
 using CinemaApp.BLL.Services;
 using CinemaApp.BLL.Exceptions;
 using CinemaApp.ConsoleUI.Helpers;
@@ -18,34 +19,38 @@ namespace CinemaApp.ConsoleUI.Menus
         {
             while (true)
             {
-                Console.WriteLine("\n----- MOVIES -----");
-                Console.WriteLine("1. List       2. Search       3. Add");
-                Console.WriteLine("4. Update     5. Delete       0. Back");
-
-                int choice = ConsoleHelper.ReadInt("Selection: ");
+                AnsiConsole.WriteLine();
+                var choice = AnsiConsole.Prompt(
+                    new SelectionPrompt<string>()
+                        .Title("[bold yellow]----- MOVIES -----[/]")
+                        .HighlightStyle(new Style(Color.Black, Color.Cyan1))
+                        .AddChoices(
+                            "1. List",
+                            "2. Search",
+                            "3. Add",
+                            "4. Update",
+                            "5. Delete",
+                            "0. Back"));
 
                 switch (choice)
                 {
-                    case 1:
+                    case "1. List":
                         ListMovies();
                         break;
-                    case 2:
+                    case "2. Search":
                         SearchMovies();
                         break;
-                    case 3:
+                    case "3. Add":
                         AddMovie();
                         break;
-                    case 4:
+                    case "4. Update":
                         UpdateMovie();
                         break;
-                    case 5:
+                    case "5. Delete":
                         DeleteMovie();
                         break;
-                    case 0:
+                    case "0. Back":
                         return;
-                    default:
-                        ConsoleHelper.PrintError("Invalid Selection.");
-                        break;
                 }
             }
         }
@@ -58,7 +63,7 @@ namespace CinemaApp.ConsoleUI.Menus
 
         private void SearchMovies()
         {
-            Console.WriteLine("\n----- SEARCH MOVIES -----");
+            ConsoleHelper.PrintHeader("SEARCH MOVIES");
             string keyword = ConsoleHelper.ReadString("Search Keyword: ");
 
             var results = _movieService.Search(keyword);
@@ -67,7 +72,7 @@ namespace CinemaApp.ConsoleUI.Menus
 
         private void AddMovie()
         {
-            Console.WriteLine("\n----- NEW MOVIE -----");
+            ConsoleHelper.PrintHeader("NEW MOVIE");
             var dto = new MovieDto
             {
                 Title = ConsoleHelper.ReadString("Title: "),
@@ -89,7 +94,7 @@ namespace CinemaApp.ConsoleUI.Menus
 
         private void UpdateMovie()
         {
-            Console.WriteLine("\n----- UPDATE MOVIE -----");
+            ConsoleHelper.PrintHeader("UPDATE MOVIE");
             ListMovies();
 
             int id = ConsoleHelper.ReadInt("Movie ID to Update: ");
@@ -101,7 +106,8 @@ namespace CinemaApp.ConsoleUI.Menus
                 return;
             }
 
-            Console.WriteLine($"Current Information: {existing.Title} | {existing.Genre} | {existing.DurationMinutes} minutes | {existing.AgeLimit}+");
+            AnsiConsole.MarkupLine(
+                $"[grey]Current:[/] {Markup.Escape(existing.Title)} | {Markup.Escape(existing.Genre)} | {existing.DurationMinutes} min | {existing.AgeLimit}+");
 
             var dto = new MovieDto
             {
@@ -125,7 +131,7 @@ namespace CinemaApp.ConsoleUI.Menus
 
         private void DeleteMovie()
         {
-            Console.WriteLine("\n----- DELETE MOVIE -----");
+            ConsoleHelper.PrintHeader("DELETE MOVIE");
             ListMovies();
 
             int id = ConsoleHelper.ReadInt("Movie ID to Delete: ");
@@ -141,22 +147,37 @@ namespace CinemaApp.ConsoleUI.Menus
             }
         }
 
-        private static void PrintMoviesTable(List<MovieDto> movies)
+        public static void PrintMoviesTable(List<MovieDto> movies)
         {
             if (movies.Count == 0)
             {
-                Console.WriteLine("No Movies Found.");
+                AnsiConsole.MarkupLine("[grey]No movies found.[/]");
                 return;
             }
 
-            Console.WriteLine($"\n {"Id", -4}{"Title", -22}{"Genre", -15}{"Duration", -14}{"Age"}");
-            Console.WriteLine(" " + new string('-', 59));
+            var table = new Table()
+                .Border(TableBorder.Rounded)
+                .BorderColor(Color.Grey);
+
+            table.AddColumn("[bold]Id[/]");
+            table.AddColumn("[bold]Title[/]");
+            table.AddColumn("[bold]Genre[/]");
+            table.AddColumn(new TableColumn("[bold]Duration[/]").RightAligned());
+            table.AddColumn(new TableColumn("[bold]Age[/]").Centered());
 
             foreach (var movie in movies)
             {
-                string duration = $"{movie.DurationMinutes} minutes";
-                Console.WriteLine($" {movie.Id, -4}{movie.Title, -22}{movie.Genre, -15}{duration, -14}{movie.AgeLimit}+");
+                string ageColor = movie.AgeLimit >= 16 ? "red" : movie.AgeLimit >= 12 ? "yellow" : "green";
+
+                table.AddRow(
+                    $"[grey]#{movie.Id}[/]",
+                    Markup.Escape(movie.Title),
+                    Markup.Escape(movie.Genre),
+                    $"{movie.DurationMinutes} min",
+                    $"[{ageColor}]{movie.AgeLimit}+[/]");
             }
+
+            AnsiConsole.Write(table);
         }
     }
 }
