@@ -1,7 +1,11 @@
-﻿using CinemaApp.BLL.Enums;
+﻿using System.Text;
+using CinemaApp.BLL.Enums;
 using CinemaApp.BLL.Services;
 using CinemaApp.ConsoleUI.Menus;
 using CinemaApp.ConsoleUI.Helpers;
+
+Console.OutputEncoding = Encoding.UTF8;
+Console.InputEncoding = Encoding.UTF8;
 
 StorageType storageType = StorageType.File;
 

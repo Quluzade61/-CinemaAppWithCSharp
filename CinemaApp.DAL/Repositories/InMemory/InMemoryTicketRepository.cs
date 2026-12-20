@@ -9,14 +9,12 @@ namespace CinemaApp.DAL.Repositories.InMemory
 
         public List<Ticket> GetAll()
         {
-            _tickets.ToList();
-
-            return _tickets;
+            return _tickets.ToList();
         }
 
         public Ticket? GetById(int id)
         {
-            if (id == 0)
+            if (id <= 0)
             {
                 return null;
             }

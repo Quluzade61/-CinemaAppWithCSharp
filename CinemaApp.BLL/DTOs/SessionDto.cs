@@ -8,7 +8,7 @@
         public decimal Price { get; set; }
         public DateTime StartTime { get; set; }
 
-        public string MovieTitle { get; set; }
+        public string MovieTitle { get; set; } = string.Empty;
         public int MovieAgeLimit { get; set; }
         public int SoldCount { get; set; }
         public DateTime EndTime { get; set; }

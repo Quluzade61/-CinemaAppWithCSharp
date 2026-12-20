@@ -101,6 +101,11 @@ namespace CinemaApp.BLL.Services
                 throw new BusinessException("Customer Name Cannot be Empty.");
             }
 
+            if (customerName.Contains('|'))
+            {
+                throw new BusinessException("Customer Name Cannot Contain '|' Character.");
+            }
+
             var ticket = new Ticket
             {
                 SessionId = sessionId,

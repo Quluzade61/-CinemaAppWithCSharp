@@ -128,7 +128,7 @@ namespace CinemaApp.ConsoleUI.Menus
             Console.WriteLine("\n----- DELETE MOVIE -----");
             ListMovies();
 
-            int id = ConsoleHelper.ReadInt("Movie ID to Delete");
+            int id = ConsoleHelper.ReadInt("Movie ID to Delete: ");
 
             try
             {
@@ -155,7 +155,7 @@ namespace CinemaApp.ConsoleUI.Menus
             foreach (var movie in movies)
             {
                 string duration = $"{movie.DurationMinutes} minutes";
-                Console.WriteLine($" {movie.Id, -4}{movie.Title, -22}{movie.Genre, -15}{movie.DurationMinutes, -14}{movie.AgeLimit}+");
+                Console.WriteLine($" {movie.Id, -4}{movie.Title, -22}{movie.Genre, -15}{duration, -14}{movie.AgeLimit}+");
             }
         }
     }

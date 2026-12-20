@@ -119,6 +119,11 @@ namespace CinemaApp.BLL.Services
                 throw new BusinessException("The Movie Title Cannot be Empty.");
             }
 
+            if (movieDto.Title.Contains('|'))
+            {
+                throw new BusinessException("The Movie Title Cannot Contain '|' Character.");
+            }
+
             string normalizedTitle = movieDto.Title.Trim();
             bool titleExists = _movieRepository.GetAll()
                 .Any(m => m.Id != excludeId && m.Title
@@ -132,6 +137,11 @@ namespace CinemaApp.BLL.Services
             if (string.IsNullOrWhiteSpace(movieDto.Genre))
             {
                 throw new BusinessException("Genre Cannot be Empty.");
+            }
+
+            if (movieDto.Genre.Contains('|'))
+            {
+                throw new BusinessException("Genre Cannot Contain '|' Character.");
             }
 
             if (movieDto.Genre.Any(char.IsDigit))

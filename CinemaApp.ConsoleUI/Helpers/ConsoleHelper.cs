@@ -9,14 +9,14 @@ namespace CinemaApp.ConsoleUI.Helpers
             while (true)
             {
                 Console.Write(prompt);
-                string input = Console.ReadLine();
+                string? input = Console.ReadLine();
 
                 if (int.TryParse(input, out int result))
                 {
                     return result;
                 }
 
-                PrintError("Enter a whole number.");
+                PrintError("Enter A Whole Number.");
             }
         }
 
@@ -24,7 +24,7 @@ namespace CinemaApp.ConsoleUI.Helpers
         {
             Console.Write(prompt);
 
-            return Console.ReadLine().Trim() ?? string.Empty;
+            return Console.ReadLine()?.Trim() ?? string.Empty;
         }
 
         public static void PrintSuccess(string message)
@@ -46,7 +46,7 @@ namespace CinemaApp.ConsoleUI.Helpers
             while (true)
             {
                 Console.Write(prompt);
-                string input = Console.ReadLine().Trim().Replace(',', '.');
+                string input = Console.ReadLine()?.Trim().Replace(',', '.') ?? string.Empty;
 
                 if (decimal.TryParse(input, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal result))
                 {
@@ -62,14 +62,14 @@ namespace CinemaApp.ConsoleUI.Helpers
             while (true)
             {
                 Console.Write(prompt);
-                string input = Console.ReadLine().Trim();
+                string input = Console.ReadLine()?.Trim() ?? string.Empty;
 
                 if (DateTime.TryParseExact(input, "dd.MM.yyyy HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime result))
                 {
                     return result;
                 }
 
-                PrintError("Invalid Date Format. Use dd.MM.yyyy HH:mm (e.g 20.12.2026 18.30).");
+                PrintError("Invalid Date Format. Use dd.MM.yyyy HH:mm (e.g 20.12.2026 18:30).");
             }
         }
     }

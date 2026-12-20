@@ -3,7 +3,7 @@
     public class SessionOccupancyDto
     {
         public int SessionId { get; set; }
-        public string MovieTitle { get; set; }
+        public string MovieTitle { get; set; } = string.Empty;
         public int Hall { get; set; }
         public DateTime StartTime { get; set; }
 

@@ -14,7 +14,7 @@ namespace CinemaApp.DAL.Repositories.InMemory
 
         public Session? GetById(int id)
         {
-            if (id == 0)
+            if (id <= 0)
             {
                 return null;
             }

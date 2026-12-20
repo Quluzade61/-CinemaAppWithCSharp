@@ -22,7 +22,7 @@ namespace CinemaApp.ConsoleUI.Menus
             {
                 Console.WriteLine("\n----- SHOW TIMES -----");
                 Console.WriteLine("1. List (By Times)       2. Add       3. Update");
-                Console.WriteLine("4. Delete                0. Back");
+                Console.WriteLine("4. Delete                5. Today's Sessions       0. Back");
 
                 int choice = ConsoleHelper.ReadInt("Selection: ");
 
